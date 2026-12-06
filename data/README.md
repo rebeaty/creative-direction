@@ -39,6 +39,10 @@ Derived from the public WildChat dataset (https://huggingface.co/datasets/allena
 
 Join key: `conversation_hash`
 
+## De-identification
+
+Participant text in Samples 1–3 (responses, chat transcripts, model rationales) was screened with Microsoft Presidio and spaCy's `en_core_web_lg` model for names, locations, contact details, and other direct identifiers, using the HIPAA Safe Harbor categories as a checklist. Each flagged span was then reviewed. In Samples 2 and 3, names of private persons and details that could identify a participant through public records were replaced with bracketed tags (e.g., `[NAME]`); public figures, fictional characters, businesses, and locations at the city level or above were kept. Sample 1 contained no identifying details. Scores and similarity values were computed on the original text.
+
 ## Variable Notes
 
 - `mean_creative_direction` — mean of the Anthropic, Google, and Mistral process-side ratings.
